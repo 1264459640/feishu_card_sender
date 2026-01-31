@@ -1,0 +1,10 @@
+{
+  "name": "feishu-card-sender",
+  "version": "1.0.0",
+  "description": "Moltbot skill to send Feishu interactive cards",
+  "author": "User",
+  "license": "MIT",
+  "dependencies": {
+    "python": "^3.8"
+  }
+}

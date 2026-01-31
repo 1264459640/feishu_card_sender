@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "name": "feishu-card-sender",
+  "version": "1.0.0",
+  "description": "发送飞书卡片消息。支持直接发送 Card JSON 对象（推荐由 Agent 编写脚本使用 feishu_kit 生成）。",
+  "entry": "python handler.py",
+  "input_mode": "stdin",
+  "output_mode": "stdout",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "receive_id": {
+        "type": "string",
+        "description": "接收者的 ID (Open ID, User ID, Chat ID 等)"
+      },
+      "card": {
+        "type": "object",
+        "description": "完整的卡片 JSON 对象。推荐 Agent 编写 Python 脚本使用 feishu_kit 库构建此对象，然后将其传递给 Skill 发送。"
+      },
+      "content": {
+        "type": "string",
+        "description": "(Legacy) 简单的文本内容。如果提供了 `card` 参数，此参数将被忽略。"
+      },
+      "title": {
+        "type": "string",
+        "description": "(Legacy) 卡片标题。仅当使用 `content` 时有效。",
+        "default": "Message from Moltbot"
+      },
+      "receive_id_type": {
+        "type": "string",
+        "description": "ID 类型",
+        "enum": [
+          "open_id",
+          "user_id",
+          "union_id",
+          "email",
+          "chat_id"
+        ],
+        "default": "open_id"
+      }
+    },
+    "required": [
+      "receive_id"
+    ],
+    "anyOf": [
+      {
+        "required": [
+          "card"
+        ]
+      },
+      {
+        "required": [
+          "content"
+        ]
+      }
+    ]
+  },
+  "environment": {
+    "variables": [
+      "FEISHU_APP_ID",
+      "FEISHU_APP_SECRET"
+    ],
+    "dependencies": [
+      "python",
+      "pip"
+    ]
+  }
+}
